@@ -145,10 +145,8 @@ label{font-size:14px;color:var(--mut)}
     <div class="grid sched">
       <div class="card"><img class="thumb" src="img/01_lets_burn.png" alt="Chale, Let's Burn"><h3 class="sname">Chale, Let's Burn</h3><p class="muted">Tuesday · 6:30pm</p><p class="loc">Location: The Children's Station</p><p>Evening aerobics.</p></div>
       <div class="card"><img class="thumb" src="img/02_hustle_thursday.png" alt="Hustle Thursday"><h3 class="sname">Hustle Thursday</h3><p class="muted">Thursday · 6:30pm</p><p class="loc">Location: The Children's Station</p><p>Evening aerobics.</p></div>
-      <div class="card"><img class="thumb" src="img/level_up.jpg" alt="Level Up"><h3 class="sname">Level Up</h3><p class="muted">Monday · 6:30pm</p><p class="loc">Location: Bakado Gardens</p><p>Aerobics and Toning</p></div>
-      <div class="card"><img class="thumb" src="img/midweek_reset.jpg" alt="Midweek Reset"><h3 class="sname">Midweek Reset</h3><p class="muted">Wednesday · 6:30pm</p><p class="loc">Location: Bakado Gardens</p><p>Aerobics and Stretching</p><p class="mats">BRING YOUR MATS</p></div>
-      <div class="card"><img class="thumb" src="img/varsity_flow.jpg" alt="Varsity Flow"><h3 class="sname">Varsity Flow</h3><p class="muted">Friday · 6:30pm</p><p class="loc">Location: UCC Campus</p><p class="muted">Gym location on campus: TBA</p><p>Aerobics and Toning</p></div>
-      <div class="card"><img class="thumb" src="img/nkoso_saturdays.jpg" alt="Nkɔso Saturdays"><h3 class="sname">Nkɔso Saturdays</h3><p class="muted">Saturday · 8:00am</p><p class="loc">Location: UCC Campus</p><p class="muted">Gym location on campus: TBA</p><p>Aerobics and Stretching</p><p class="mats">BRING YOUR MATS</p></div>
+      <div class="card"><img class="thumb" src="img/varsity_flow.jpg" alt="Bakado Flow"><h3 class="sname">Bakado Flow</h3><p class="muted">Wednesday · 6:30pm</p><p class="loc">Location: Bakado Gardens</p><p>Aerobics and Stretching</p><p class="mats">BRING YOUR MATS</p></div>
+      <div class="card"><img class="thumb" src="img/nkoso_saturdays.jpg" alt="Level Up Saturdays"><h3 class="sname">Level Up Saturdays</h3><p class="muted">Saturday · 7:00am</p><p class="loc">Location: Bakado Gardens</p><p>Aerobics and Stretching</p><p class="mats">BRING YOUR MATS</p></div>
       <div class="card"><img class="thumb" src="img/04_health_walk.png" alt="OfeFit MOVE · WALK · VIBE"><h3 class="sname">OfeFit MOVE · WALK · VIBE</h3><p class="muted">First Saturday of the month</p><p class="loc">Walk Together. Live Healthier.</p><p>Sunrise walk starting @ 5:30a.m. Finish with 30 minutes of Stretching.</p><p class="muted">Routes &amp; location will be announced 1 week before the walk.</p><p class="series">A Signature OfeFit Event Series.</p></div>
       <div class="card"><img class="thumb" src="img/big_night.jpg" alt="OfeFit &amp; Vibe Fridays"><h3 class="sname">OfeFit &amp; Vibe Fridays</h3><p class="muted">Every second month · Friday evening</p><p>A fitness link-up where you will Sweat &amp; Socialize! DJ, aerobics, group challenges, give-aways.</p><p class="muted">Join our tribe so you don't miss the details.</p><p class="series">A Signature OfeFit Event Series.</p></div>
     </div>
@@ -157,9 +155,8 @@ label{font-size:14px;color:var(--mut)}
   <div class="block">
     <h2>Locations</h2>
     <div class="grid">
-      <div class="card"><h3>Bakado Gardens</h3><p class="muted">Monday and Wednesday · 6:30pm</p><p>Across from Lush on the Coast, Bonn Street, Bakado, Cape Coast.</p></div>
+      <div class="card"><h3>Bakado Gardens</h3><p class="muted">Wednesday · 6:30pm and Saturday · 7:00am</p><p>Across from Lush on the Coast, Bonn Street, Bakado, Cape Coast.</p></div>
       <div class="card"><h3>The Children's Station</h3><p class="muted">Tuesday and Thursday · 6:30pm</p><p>9 Abura Second Link (Taxi Station area), Abura, Cape Coast.</p></div>
-      <div class="card"><h3>UCC Campus</h3><p class="muted">Friday · 6:30pm and Saturday · 8:00am</p><p>UCC Campus. Gym location on campus: TBA.</p></div>
     </div>
   </div>
 
@@ -268,7 +265,7 @@ label{font-size:14px;color:var(--mut)}
   <h2>About OfeFit</h2>
   <div class="card" style="border-top:6px solid var(--teal)">
     <p style="font-size:17px;margin:0 0 8px"><strong>OfeFit is a community fitness group in Cape Coast, Ghana.</strong></p>
-    <p style="margin:0">We move together: outdoors, at the university and in local venues. Fitness works better when it is shared, so every session is built to bring people together.</p>
+    <p style="margin:0">We move together: outdoors and at our venues in Cape Coast. Fitness works better when it is shared, so every session is built to bring people together.</p>
   </div>
   <div class="grid" style="margin-top:14px">
     <div class="card" style="border-top:5px solid var(--coral)"><h3>Move together</h3><p>Weekly classes from Monday to Saturday, plus a monthly sunrise walk and our signature events.</p></div>
@@ -288,9 +285,9 @@ const CFG = window.OFEFIT_CONFIG;
 const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
 const TIERS = [
-  {id:"student", name:"Campus", price:60, days:30, icon:"🎓", cls:"t-student", thumb:"06_student_membership.png", desc:"University gym classes (Friday evening and Saturday morning) and outdoor community sessions. UCC student ID required."},
-  {id:"weekend", name:"Community", price:100, days:30, icon:"🌤️", cls:"t-weekend", thumb:"07_community_membership.png", desc:"Outdoor community sessions and university classes, plus one venue class a week."},
-  {id:"core", name:"Core", price:120, days:30, icon:"⭐", cls:"t-core", thumb:"09_core_member.png", desc:"Everything: venue, outdoor and university classes, plus two guest passes a month."},
+  {id:"student", name:"Campus", price:60, days:30, icon:"🎓", cls:"t-student", thumb:"06_student_membership.png", desc:"Student discount for UCC students with a valid student ID. Sessions at Bakado Gardens and The Children's Station, plus the monthly walk."},
+  {id:"weekend", name:"Community", price:100, days:30, icon:"🌤️", cls:"t-weekend", thumb:"07_community_membership.png", desc:"Sessions at Bakado Gardens and The Children's Station, plus the monthly walk and signature events."},
+  {id:"core", name:"Core", price:120, days:30, icon:"⭐", cls:"t-core", thumb:"09_core_member.png", desc:"Everything in Community, plus two guest passes a month."},
   {id:"family", name:"Family", price:180, days:30, icon:"👨‍👩‍👧", cls:"t-family", thumb:"11_family_membership.png", desc:"2 adults and up to 2 children under 16. All sessions."}
 ];
 const tierById = id => TIERS.find(t => t.id === id);
