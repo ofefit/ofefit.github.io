@@ -381,7 +381,7 @@ async function loadPromo(){
     if(error) throw error;
     const p = Array.isArray(data) ? data[0] : data;
     if(!p || !p.promo_code){ boxes.forEach(b => b.hidden = true); return; }
-    const text = `<p style="margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);font-weight:700">${esc(p.label)}</p>
+    const text = `<p style="margin:0 0 6px;font-size:24px;line-height:1.2;text-transform:uppercase;letter-spacing:.5px;color:var(--coral);font-weight:800">${esc(p.label)}</p>
       <p style="margin:0 0 6px;font-size:18px"><strong>Join free for one month in any membership.</strong></p>
       <p style="margin:0">Enter promo code <strong class="mono">${esc(p.promo_code)}</strong> on the Join form. Offer ends ${new Date(p.ends_on + "T00:00:00").toLocaleDateString()}.</p>`;
     boxes.forEach(b => { b.querySelector(".promo-text").innerHTML = text; b.hidden = false; });
