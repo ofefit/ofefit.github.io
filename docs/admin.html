@@ -135,6 +135,28 @@ th{background:#f3eefc}
   </div>
 
   <div class="block card" data-admin-only>
+    <h3>Promotions: free month</h3>
+    <p class="muted">Members who join with a code get one free month in any paying tier. Each phone number can use a free month once.</p>
+    <table><thead><tr><th>Code</th><th>Name</th><th>Runs</th><th>Status</th><th>Used</th><th></th></tr></thead><tbody id="promo-rows"></tbody></table>
+
+    <h3 style="margin-top:18px">Create a promotion</h3>
+    <div class="row">
+      <div><label>Code (letters and numbers)</label><input id="promo-code" placeholder="e.g. JANFREE" style="text-transform:uppercase"></div>
+      <div><label>Name (for your reference)</label><input id="promo-label" placeholder="e.g. January free month"></div>
+    </div>
+    <div class="row">
+      <div><label>Starts</label><input type="date" id="promo-starts"></div>
+      <div><label>Ends</label><input type="date" id="promo-ends"></div>
+    </div>
+    <p><button class="btn" id="promo-add">Create promotion</button></p>
+    <div class="msg" id="promo-msg"></div>
+
+    <h3 style="margin-top:18px">Free months that have ended</h3>
+    <p class="muted">Copy the notice and send it on WhatsApp or SMS. The person drops off this list once the notice is copied.</p>
+    <table><thead><tr><th>Name</th><th>Code</th><th>Phone</th><th>Ended</th><th></th></tr></thead><tbody id="notice-rows"></tbody></table>
+  </div>
+
+  <div class="block card" data-admin-only>
     <h3>Partner venues and free memberships</h3>
     <p class="muted">Employees of partner venues get free memberships. Each venue's agreement sets when its members' access ends. Renew the agreement and all its members renew with it.</p>
     <table><thead><tr><th>Venue</th><th>Agreement ends</th><th>Members</th><th></th></tr></thead><tbody id="partner-rows"></tbody></table>
@@ -238,6 +260,68 @@ $("signout-btn").addEventListener("click", async () => {
   $("signout-btn").hidden = true; isAdmin = false; showView("login");
 });
 sb.auth.getSession().then(({ data }) => { if(data.session) enterAdmin(); else showView("login"); });
+
+// ---- Promotions and free-month notices ----
+let trialMembers = [];
+async function renderPromos(members){
+  trialMembers = members;
+  const { data, error } = await sb.from("promos").select("*").order("created_at", { ascending: false });
+  if(error) throw error;
+  const promos = data || [];
+  const today = todayStr();
+  const used = code => members.filter(m => m.promo_code === code).length;
+  $("promo-rows").innerHTML = promos.length ? promos.map(p => {
+    const live = p.active && p.starts_on <= today && p.ends_on >= today;
+    const st = !p.active ? "off" : (live ? "live" : (p.ends_on < today ? "ended" : "upcoming"));
+    const btn = p.active
+      ? `<button class="btn sec small" data-promo-off="${esc(p.code)}">Turn off</button>`
+      : `<button class="btn sec small" data-promo-on="${esc(p.code)}">Turn on</button>`;
+    return `<tr><td class="mono">${esc(p.code)}</td><td>${esc(p.label)}</td><td>${esc(p.starts_on)} to ${esc(p.ends_on)}</td><td>${st}</td><td>${used(p.code)}</td><td>${btn}</td></tr>`;
+  }).join("") : `<tr><td colspan="6" class="muted">No promotions yet.</td></tr>`;
+  document.querySelectorAll("[data-promo-off]").forEach(b => b.addEventListener("click", () => setPromo(b.dataset.promoOff, false)));
+  document.querySelectorAll("[data-promo-on]").forEach(b => b.addEventListener("click", () => setPromo(b.dataset.promoOn, true)));
+
+  const due = members.filter(m => m.promo_code && m.trial_ends_at && new Date(m.trial_ends_at) <= new Date() && !m.trial_notice_sent_at);
+  $("notice-rows").innerHTML = due.length ? due.map(m => `<tr><td>${esc(m.full_name)}</td><td class="mono">${esc(m.code)}</td><td>${esc(m.phone)}</td><td>${new Date(m.trial_ends_at).toLocaleDateString()}</td><td><button class="btn sec small" data-notice="${esc(m.code)}">Copy notice</button></td></tr>`).join("") : `<tr><td colspan="5" class="muted">No free months are waiting for a notice.</td></tr>`;
+  document.querySelectorAll("[data-notice]").forEach(b => b.addEventListener("click", () => copyNotice(b.dataset.notice)));
+}
+async function setPromo(code, on){
+  clearMsg("promo-msg");
+  try{
+    const { error } = await sb.rpc("admin_set_promo_active", { p_code: code, p_active: on });
+    if(error) throw error;
+    msg("promo-msg", code + (on ? " is on." : " is off."), true);
+    refreshAll();
+  }catch(err){ msg("promo-msg", friendly(err), false); }
+}
+$("promo-add").addEventListener("click", async () => {
+  clearMsg("promo-msg");
+  const code = $("promo-code").value.trim().toUpperCase();
+  const label = $("promo-label").value.trim();
+  const starts = $("promo-starts").value;
+  const ends = $("promo-ends").value;
+  if(!code || !label || !starts || !ends){ msg("promo-msg", "Fill in the code, name and both dates.", false); return; }
+  try{
+    const { error } = await sb.rpc("admin_create_promo", { p_code: code, p_label: label, p_starts: starts, p_ends: ends });
+    if(error) throw error;
+    $("promo-code").value = ""; $("promo-label").value = "";
+    msg("promo-msg", code + " created. Share the code with members who should get the free month.", true);
+    refreshAll();
+  }catch(err){ msg("promo-msg", friendly(err), false); }
+});
+async function copyNotice(code){
+  clearMsg("promo-msg");
+  const m = trialMembers.find(x => x.code === code);
+  if(!m) return;
+  const text = `Hi ${m.full_name}, your free month at OfeFit has ended. We hope you enjoyed training with us. To keep going, join again at ${publicLink()}, choose your membership and pay by MoMo. Thank you for being part of the tribe!`;
+  try{
+    await navigator.clipboard.writeText(text);
+    const { error } = await sb.rpc("admin_mark_notice_sent", { p_code: code });
+    if(error) throw error;
+    msg("promo-msg", "Notice copied for " + m.full_name + ". Paste it into WhatsApp or SMS.", true);
+    refreshAll();
+  }catch(err){ msg("promo-msg", friendly(err), false); }
+}
 
 // ---- Partner venues (free memberships) ----
 let partners = [];
@@ -350,6 +434,7 @@ async function refreshAll(){
     window._members = members;
     renderSignups(members);
     if(isAdmin) await renderPartners(members);
+    if(isAdmin) await renderPromos(members);
 
     if(isAdmin){
       await loadPayments();
