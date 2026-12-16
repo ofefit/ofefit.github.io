@@ -9,7 +9,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{--ink:#1d2430;--mut:#66707f;--line:#e4e7ec;--bg:#fbfaf7;
-  --teal:#0f7b5f;--sun:#f4b400;--coral:#ff6b4a;--sky:#2a9df4;--plum:#7b4fd6;--leaf:#34a853;--ok:#067647;--warn:#b42318}
+  --teal:#0f7b5f;--sun:#f4b400;--coral:#ff6b4a;--sky:#2a9df4;--plum:#7b4fd6;--leaf:#34a853;--ok:#067647;--warn:#b42318;--coral-ink:#b83f22}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
 header{background:linear-gradient(90deg,var(--teal),var(--plum));color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
@@ -27,7 +27,7 @@ h3{font-size:17px;margin:0 0 6px}
 .banner-btn{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:17px;padding:12px 28px;box-shadow:0 4px 12px rgba(0,0,0,.25);white-space:nowrap}
 .caption{text-align:center;margin:12px 0 0;color:var(--mut);font-size:15px;font-weight:600}
 .wa-wrap{text-align:center;margin:14px 0 0}
-.btn.wa{background:#25D366;color:#fff;text-decoration:none;display:inline-block;padding:12px 24px;border-radius:999px;font-size:16px}
+.btn.wa{background:#128C4A;color:#fff;text-decoration:none;display:inline-block;padding:12px 24px;border-radius:999px;font-size:16px}
 .btn.wa[hidden]{display:none}
 .tribe{text-align:center}
 .tribe h3{font-size:19px;color:var(--plum)}
@@ -43,7 +43,7 @@ h3{font-size:17px;margin:0 0 6px}
 .loc{font-size:14px;font-weight:700;color:var(--teal);margin:0 0 6px}
 .sched .card{text-align:center}
 .mats{font-weight:800;color:var(--plum);letter-spacing:.5px;margin:4px 0 0}
-.series{font-weight:800;color:var(--coral);font-size:15px;margin:8px 0 0}
+.series{font-weight:800;color:var(--coral-ink);font-size:15px;margin:8px 0 0}
 .tier{border-top:6px solid var(--c,var(--teal))}
 .tier .price{color:var(--c,var(--teal))}
 .t-student{--c:var(--sky)}.t-weekend{--c:var(--sun)}.t-flex{--c:var(--teal)}.t-core{--c:var(--plum)}
@@ -67,7 +67,7 @@ label{font-size:14px;color:var(--mut)}
 .box{background:#fff8e1;border:2px dashed var(--sun);border-radius:12px;padding:14px;margin:12px 0}
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;letter-spacing:1px}
 .block{margin:18px 0}
-.eat-hero{background:linear-gradient(135deg,var(--leaf),var(--teal));color:#fff;border-radius:18px;padding:22px 24px;margin:8px 0 14px;box-shadow:0 4px 18px rgba(15,123,95,.25)}
+.eat-hero{background:linear-gradient(135deg,var(--teal),var(--plum));color:#fff;border-radius:18px;padding:22px 24px;margin:8px 0 14px;box-shadow:0 4px 18px rgba(15,123,95,.25)}
 .eat-hero h2{color:#fff;font-size:26px;margin:0 0 6px}
 .eat-hero .eat-intro{margin:0;padding:0;list-style:none;font-size:15px;opacity:.95}
 .eat-hero .eat-intro li{padding:2px 0}
@@ -90,7 +90,7 @@ label{font-size:14px;color:var(--mut)}
 .eat-days .eat-day:nth-child(6n+5){--c:var(--plum)}
 .eat-days .eat-day:nth-child(6n+6){--c:var(--teal)}
 .eat-day .dh{color:#fff}
-.eat-days .eat-day:nth-child(1) .dh,.eat-days .eat-day:nth-child(2) .dh{color:#1d2430}
+.eat-days .eat-day:nth-child(1) .dh,.eat-days .eat-day:nth-child(2) .dh,.eat-days .eat-day:nth-child(3) .dh,.eat-days .eat-day:nth-child(4) .dh{color:#1d2430}
 .eat-sun{border-top:6px solid var(--plum)}
 .eat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .eat-shop{border-top:5px solid var(--c,var(--teal))}
@@ -113,11 +113,23 @@ label{font-size:14px;color:var(--mut)}
 }
 .muted{color:var(--mut);font-size:13px}
 .footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 0}
+.skip{position:absolute;left:-9999px;top:8px;background:#fff;color:var(--ink);padding:10px 14px;border-radius:8px;z-index:10;font-weight:700}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.consent{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:14px;margin:10px 0;cursor:pointer}
+.consent input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:var(--teal)}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin:0 0 6px}
+.footer-links a{color:var(--teal);font-weight:600}
+.legal h2{font-size:19px;margin:22px 0 6px}
+.legal ul{padding-left:20px}
+.legal li{margin:4px 0}
+.draft{background:#fff8e1;border:2px dashed var(--sun);border-radius:12px;padding:12px 14px;font-size:14px}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header>
-  <div class="logo-pill"><img src="img/ofefit-logo.png" alt="ofefit"></div>
+  <div class="logo-pill"><img src="img/ofefit-logo.png" alt="OfeFit logo"></div>
   <nav>
     <button data-v="home" class="on">Home</button>
     <button data-v="about">About</button>
@@ -135,7 +147,7 @@ label{font-size:14px;color:var(--mut)}
   <p class="caption">Community fitness in Cape Coast. Let's do it together.</p>
 </div>
 
-<main>
+<main id="main" tabindex="-1">
 <!-- HOME -->
 <section id="view-home" class="view">
   <div class="strip"></div>
@@ -172,7 +184,16 @@ label{font-size:14px;color:var(--mut)}
     <h3>Keep up to date on our series events and sessions</h3>
     <p class="wa-wrap"><a id="wa-btn" class="btn wa" href="#" target="_blank" rel="noopener" hidden>Join our WhatsApp Tribe</a></p>
   </div>
-  <p class="footer">OfeFit · Cape Coast</p>
+  <footer class="footer">
+    <nav class="footer-links" aria-label="Legal and help">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="refunds.html">Refund Policy</a>
+      <a href="cookies.html">Cookie Policy</a>
+      <a href="accessibility.html">Accessibility</a>
+    </nav>
+    <p>OfeFit · [Registered business name] · Cape Coast, Ghana · Data Protection Commission registration: [number]</p>
+  </footer>
 </section>
 
 <!-- JOIN -->
@@ -187,23 +208,26 @@ label{font-size:14px;color:var(--mut)}
   <p class="muted">Fill in the form, then pay by MoMo. Your membership activates once your payment is confirmed.</p>
   <form id="join-form" class="card">
     <div class="row">
-      <div><label>Full name</label><input name="name" required></div>
-      <div><label>MoMo / phone number</label><input name="phone" required inputmode="tel"></div>
+      <div><label for="f-name">Full name</label><input id="f-name" name="name" required></div>
+      <div><label for="f-phone">MoMo / phone number</label><input id="f-phone" name="phone" required inputmode="tel"></div>
     </div>
-    <label>Membership</label>
+    <label for="tier-select">Membership</label>
     <select name="tier" id="tier-select"></select>
     <div id="student-field" hidden>
-      <label>UCC student ID</label>
-      <input name="studentId">
+      <label for="f-studentid">UCC student ID</label>
+      <input id="f-studentid" name="studentId">
     </div>
     <div id="family-field" hidden>
-      <label>Children under 16 (up to 2)</label>
-      <input name="children" type="number" min="0" max="2" value="0">
+      <label for="f-children">Children under 16 (up to 2)</label>
+      <input id="f-children" name="children" type="number" min="0" max="2" value="0">
     </div>
-    <label>Promo code (optional)</label>
-    <input name="promo" placeholder="e.g. FREEMONTH" style="text-transform:uppercase">
+    <label for="f-promo">Promo code (optional)</label>
+    <input id="f-promo" name="promo" placeholder="e.g. FREEMONTH" style="text-transform:uppercase">
+    <label class="consent"><input type="checkbox" name="agreeTerms" required> <span>I agree that OfeFit may store my name and phone number to run my membership. I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>, the <a href="refunds.html" target="_blank" rel="noopener">Refund Policy</a> and the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+    <label class="consent"><input type="checkbox" name="agreeHealth" required> <span>I confirm I am physically able to take part in exercise, or I have checked with a doctor first. I understand that exercise carries risk and I take part at my own risk.</span></label>
+    <label class="consent"><input type="checkbox" name="agreeMarketing"> <span>Optional: send me news and offers on WhatsApp or SMS. I can stop at any time.</span></label>
     <button class="btn" type="submit">Continue to payment</button>
-    <div class="msg" id="join-msg"></div>
+    <div class="msg" role="status" aria-live="polite" id="join-msg"></div>
   </form>
 
   <div id="payment" class="card" hidden style="margin-top:14px;border-top:6px solid var(--sun)">
@@ -216,10 +240,10 @@ label{font-size:14px;color:var(--mut)}
     </div>
     <p class="muted">Write down your member code. After you pay, enter the MoMo transaction ID below.</p>
     <form id="txn-form">
-      <label>MoMo transaction ID</label>
-      <input name="txn" required>
+      <label for="f-txn">MoMo transaction ID</label>
+      <input id="f-txn" name="txn" required>
       <button class="btn" type="submit">I have paid</button>
-      <div class="msg" id="txn-msg"></div>
+      <div class="msg" role="status" aria-live="polite" id="txn-msg"></div>
     </form>
   </div>
 </section>
@@ -232,12 +256,12 @@ label{font-size:14px;color:var(--mut)}
   <h2>Eat Well</h2>
   <p class="muted">For members. Enter your member code to see this week's plan.</p>
   <div class="card no-print" style="max-width:480px">
-    <label>Your member code</label>
+    <label for="eat-code">Your member code</label>
     <div style="display:flex;gap:8px">
       <input id="eat-code" placeholder="FIE-XXXXXX" style="text-transform:uppercase">
       <button class="btn" id="eat-btn">Open plan</button>
     </div>
-    <div class="msg" id="eat-msg"></div>
+    <div class="msg" role="status" aria-live="polite" id="eat-msg"></div>
   </div>
   <div id="eat-content" hidden></div>
 </section>
@@ -249,12 +273,12 @@ label{font-size:14px;color:var(--mut)}
   </div>
   <h2>My membership card</h2>
   <div class="card" style="max-width:480px;border-top:6px solid var(--plum)">
-    <label>Your member code (from sign-up)</label>
+    <label for="lookup-code">Your member code (from sign-up)</label>
     <div style="display:flex;gap:8px">
       <input id="lookup-code" placeholder="FIE-XXXXXX" style="text-transform:uppercase">
       <button class="btn" id="lookup-btn">Show card</button>
     </div>
-    <div class="msg" id="card-msg"></div>
+    <div class="msg" role="status" aria-live="polite" id="card-msg"></div>
     <div id="card" hidden>
       <h3 id="card-name"></h3>
       <div class="muted" id="card-tier"></div>
@@ -381,7 +405,7 @@ async function loadPromo(){
     if(error) throw error;
     const p = Array.isArray(data) ? data[0] : data;
     if(!p || !p.promo_code){ boxes.forEach(b => b.hidden = true); return; }
-    const text = `<p style="margin:0 0 6px;font-size:24px;line-height:1.2;text-transform:uppercase;letter-spacing:.5px;color:var(--coral);font-weight:800">${esc(p.label)}</p>
+    const text = `<p style="margin:0 0 6px;font-size:24px;line-height:1.2;text-transform:uppercase;letter-spacing:.5px;color:var(--coral-ink);font-weight:800">${esc(p.label)}</p>
       <p style="margin:0 0 6px;font-size:18px"><strong>Join free for one month in any membership.</strong></p>
       <p style="margin:0">Enter promo code <strong class="mono">${esc(p.promo_code)}</strong> on the Join form. Offer ends ${new Date(p.ends_on + "T00:00:00").toLocaleDateString()}.</p>`;
     boxes.forEach(b => { b.querySelector(".promo-text").innerHTML = text; b.hidden = false; });
@@ -394,7 +418,10 @@ function showView(name){
   $("home-banner").hidden = name !== "home";
   document.querySelectorAll(".view").forEach(v => v.hidden = (v.id !== "view-"+name));
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === name));
+  document.querySelectorAll("nav button").forEach(b => b.dataset.v === name ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   window.scrollTo(0,0);
+  const h = document.querySelector("#view-" + name + " h2");
+  if(h){ h.tabIndex = -1; h.focus({ preventScroll: true }); }
 }
 document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => showView(b.dataset.v)));
 document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => showView(b.dataset.go)));
@@ -442,6 +469,7 @@ $("join-form").addEventListener("submit", async e => {
       });
       if(error) throw error;
       const row = Array.isArray(data) ? data[0] : data;
+      await recordConsent(row.member_code, f);
       try { localStorage.setItem("ofefit_code", row.member_code); } catch(_) {}
       $("payment").hidden = true;
       msg("join-msg", "Your free month has started. Your member ID is " + row.member_code + ". Go to My card, enter this ID and press Show card to see your QR code. Your free month ends on " + new Date(row.free_until).toLocaleDateString() + ".", true);
@@ -457,6 +485,7 @@ $("join-form").addEventListener("submit", async e => {
     });
     if(error) throw error;
     const row = Array.isArray(data) ? data[0] : data;
+    await recordConsent(row.member_code, f);
     pending = { code: row.member_code, tier, name: f.name.value.trim() };
     try { localStorage.setItem("ofefit_code", pending.code); } catch(_) {}
     showPayment();
@@ -471,6 +500,11 @@ $("join-form").addEventListener("submit", async e => {
     f.querySelector("button[type=submit]").textContent = f.promo.value.trim() ? "Start my free month" : "Continue to payment";
   });
 })();
+
+async function recordConsent(code, f){
+  const { error } = await sb.rpc("record_consent", { p_code: code, p_marketing: f.agreeMarketing.checked });
+  if(error) throw error;
+}
 
 function showPayment(){
   $("payment").hidden = false;
@@ -517,7 +551,7 @@ async function showCard(){
     $("card-status").className = "pill " + status;
     $("card-expiry").textContent = m.expires_at ? "Valid until " + new Date(m.expires_at).toLocaleDateString() : "Awaiting payment confirmation";
     $("card").hidden = false;
-    if(active) drawQR(code); else $("qr").innerHTML = '<p class="muted">Your QR code appears once your payment is confirmed.</p>';
+    if(active){ drawQR(code); $("qr").querySelectorAll("img").forEach(i => i.alt = "Your membership QR code"); } else $("qr").innerHTML = '<p class="muted">Your QR code appears once your payment is confirmed.</p>';
   }catch(err){ msg("card-msg", friendly(err), false); }
 }
 $("lookup-btn").addEventListener("click", showCard);
