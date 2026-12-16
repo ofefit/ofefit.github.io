@@ -151,7 +151,7 @@ th{background:#f3eefc}
     <p><button class="btn" id="promo-add">Create promotion</button></p>
     <div class="msg" id="promo-msg"></div>
 
-    <h3 style="margin-top:18px">Free months that have ended</h3>
+    <h3 style="margin-top:18px">Free access that has ended</h3>
     <p class="muted">Copy the notice and send it on WhatsApp or SMS. The person drops off this list once the notice is copied.</p>
     <table><thead><tr><th>Name</th><th>Code</th><th>Phone</th><th>Ended</th><th></th></tr></thead><tbody id="notice-rows"></tbody></table>
   </div>
@@ -313,7 +313,7 @@ async function copyNotice(code){
   clearMsg("promo-msg");
   const m = trialMembers.find(x => x.code === code);
   if(!m) return;
-  const text = `Hi ${m.full_name}, your free month at OfeFit has ended. We hope you enjoyed training with us. To keep going, join again at ${publicLink()}, choose your membership and pay by MoMo. Thank you for being part of the tribe!`;
+  const text = `Hi ${m.full_name}, your free access at OfeFit has ended. We hope you enjoyed training with us. To keep going, renew on the My card page at ${publicLink()}: enter your member ID, pay by MoMo and enter the transaction ID. Thank you for being part of the tribe!`;
   try{
     await navigator.clipboard.writeText(text);
     const { error } = await sb.rpc("admin_mark_notice_sent", { p_code: code });
