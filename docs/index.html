@@ -288,6 +288,17 @@ label{font-size:14px;color:var(--mut)}
       <p class="muted" style="text-align:center">Show this code at the gate. Staff scan it to check you in.</p>
     </div>
   </div>
+
+  <div class="card" style="max-width:480px;margin-top:14px;border-top:6px solid var(--teal)">
+    <h3>Renew your membership</h3>
+    <p class="muted">Monthly fees: Campus GHS 60, Community GHS 100, Core GHS 120, Family GHS 180. Pay by MoMo to 059 510 8915 (Syrene May), using your member ID as the reference. Then enter your member ID and the MoMo transaction ID below. We will confirm your payment.</p>
+    <label for="renew-code">Your member ID</label>
+    <input id="renew-code" placeholder="FIE-XXXXXX" style="text-transform:uppercase">
+    <label for="renew-txn">MoMo transaction ID</label>
+    <input id="renew-txn" placeholder="From your MoMo message">
+    <button class="btn" id="renew-btn">Submit payment</button>
+    <div class="msg" role="status" aria-live="polite" id="renew-msg"></div>
+  </div>
 </section>
 
 <!-- ABOUT -->
@@ -406,12 +417,27 @@ async function loadPromo(){
     const p = Array.isArray(data) ? data[0] : data;
     if(!p || !p.promo_code){ boxes.forEach(b => b.hidden = true); return; }
     const text = `<p style="margin:0 0 6px;font-size:24px;line-height:1.2;text-transform:uppercase;letter-spacing:.5px;color:var(--coral-ink);font-weight:800">${esc(p.label)}</p>
-      <p style="margin:0 0 6px;font-size:18px"><strong>Join free for one month in any membership.</strong></p>
+      <p style="margin:0 0 6px;font-size:18px"><strong>Join free in any membership until the offer ends.</strong></p>
       <p style="margin:0">Enter promo code <strong class="mono">${esc(p.promo_code)}</strong> on the Join form. Offer ends ${new Date(p.ends_on + "T00:00:00").toLocaleDateString()}.</p>`;
     boxes.forEach(b => { b.querySelector(".promo-text").innerHTML = text; b.hidden = false; });
   }catch(_){ boxes.forEach(b => b.hidden = true); }
 }
 loadPromo();
+
+// ---- Renewal ----
+$("renew-btn").addEventListener("click", async () => {
+  clearMsg("renew-msg");
+  const code = $("renew-code").value.trim().toUpperCase();
+  const txn = $("renew-txn").value.trim();
+  if(!code || !txn){ msg("renew-msg", "Enter your member ID and the MoMo transaction ID.", false); return; }
+  try{
+    const { data, error } = await sb.rpc("submit_renewal", { p_code: code, p_txn: txn });
+    if(error) throw error;
+    msg("renew-msg", "Thank you. We have received your payment reference for GHS " + data + ". We will confirm it shortly, and your membership will continue.", true);
+    $("renew-txn").value = "";
+  }catch(err){ msg("renew-msg", friendly(err), false); }
+});
+try{ const saved = localStorage.getItem("ofefit_code"); if(saved) $("renew-code").value = saved; }catch(_){}
 
 // ---- Navigation ----
 function showView(name){
@@ -472,7 +498,7 @@ $("join-form").addEventListener("submit", async e => {
       await recordConsent(row.member_code, f);
       try { localStorage.setItem("ofefit_code", row.member_code); } catch(_) {}
       $("payment").hidden = true;
-      msg("join-msg", "Your free month has started. Your member ID is " + row.member_code + ". Go to My card, enter this ID and press Show card to see your QR code. Your free month ends on " + new Date(row.free_until).toLocaleDateString() + ".", true);
+      msg("join-msg", "Your free access has started. Your member ID is " + row.member_code + ". Go to My card, enter this ID and press Show card to see your QR code. Your free access ends on " + new Date(row.free_until).toLocaleDateString() + ".", true);
       f.reset(); toggleTierFields(); f.promo.dispatchEvent(new Event("input"));
       return;
     }
