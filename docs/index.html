@@ -127,6 +127,14 @@ label{font-size:14px;color:var(--mut)}
 .tier{position:relative}
 .tier.popular{border:3px solid var(--plum);box-shadow:0 8px 24px rgba(123,79,214,.2)}
 .popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--plum);color:#fff;font-weight:800;font-size:13px;letter-spacing:.5px;text-transform:uppercase;padding:6px 14px;border-radius:99px;white-space:nowrap;z-index:1}
+.hero{padding:0;overflow:hidden;margin:14px 0}
+.hero-img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.hero-text{padding:18px}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,5vw,34px);line-height:1.15}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.coach{border-left:6px solid var(--plum)}
+.coach h3{margin:0}
+.coach-tag{font-size:20px;font-weight:800;color:var(--coral-ink);margin:4px 0}
 </style>
 </head>
 <body>
@@ -153,6 +161,30 @@ label{font-size:14px;color:var(--mut)}
 <main id="main" tabindex="-1">
 <!-- HOME -->
 <section id="view-home" class="view">
+  <div class="card hero">
+    <img class="hero-img" src="img/hero.jpg" alt="OfeFit members training in Cape Coast" onerror="this.remove()">
+    <div class="hero-text">
+      <h1>Move with Cape Coast every week. Join free this January.</h1>
+      <p>Community fitness classes at Bakado Gardens and The Children's Station. Memberships from GHS 60 a month. Enter <strong>JANFREE</strong> when you join, and fees start on 1 February.</p>
+      <p class="hero-actions">
+        <button class="btn" data-go="join">Join free this January</button>
+        <button class="btn sec" id="see-classes">See this week's classes</button>
+      </p>
+    </div>
+  </div>
+
+  <div class="card coach">
+    <h3>Coach Syrene</h3>
+    <p class="coach-tag">15+ years of group fitness training</p>
+    <p class="muted">Your coach at OfeFit. Questions before you join? Call or WhatsApp <a href="tel:+233595108915">059 510 8915</a>.</p>
+  </div>
+
+  <!-- Member quotes: add cards here once received, then remove the hidden attribute -->
+  <div class="block" id="member-quotes" hidden>
+    <h2>What members say</h2>
+    <div class="grid" id="quote-cards"></div>
+  </div>
+
   <div class="strip"></div>
 
   <div class="block">
@@ -160,7 +192,7 @@ label{font-size:14px;color:var(--mut)}
       <div class="promo-text"></div>
       <p style="margin:10px 0 0"><button class="btn small" data-go="join">Join now</button></p>
     </div>
-    <h2>Schedule</h2>
+    <h2 id="schedule" tabindex="-1">Schedule</h2>
     <div class="grid sched">
       <div class="card"><img class="thumb" src="img/01_lets_burn.png" alt="Chale, Let's Burn"><h3 class="sname">Chale, Let's Burn</h3><p class="muted">Tuesday · 6:30pm</p><p class="loc">Location: The Children's Station</p><p>Evening aerobics.</p></div>
       <div class="card"><img class="thumb" src="img/02_hustle_thursday.png" alt="Hustle Thursday"><h3 class="sname">Hustle Thursday</h3><p class="muted">Thursday · 6:30pm</p><p class="loc">Location: The Children's Station</p><p>Evening aerobics.</p></div>
@@ -195,6 +227,7 @@ label{font-size:14px;color:var(--mut)}
       <a href="cookies.html">Cookie Policy</a>
       <a href="accessibility.html">Accessibility</a>
     </nav>
+    <p>Phone or WhatsApp: <a href="tel:+233595108915">059 510 8915</a></p>
     <p>ofefit Ghana · Cape Coast, Ghana · Data Protection Commission registration: in progress</p>
   </footer>
 </section>
@@ -219,10 +252,18 @@ label{font-size:14px;color:var(--mut)}
     <div id="student-field" hidden>
       <label for="f-studentid">UCC student ID</label>
       <input id="f-studentid" name="studentId">
+      <p class="muted">Bring your student ID to your first session. We check it there.</p>
     </div>
     <div id="family-field" hidden>
       <label for="f-children">Children under 16 (up to 2)</label>
       <input id="f-children" name="children" type="number" min="0" max="2" value="0">
+      <label class="consent" style="margin-top:8px"><input type="checkbox" name="agreeGuardian"> <span>I am the parent or guardian of the children listed, and I consent to them taking part in OfeFit sessions.</span></label>
+    </div>
+    <h3 style="margin:14px 0 4px">Emergency contact</h3>
+    <p class="muted">Someone we can call if you are hurt or unwell during a session.</p>
+    <div class="row">
+      <div><label for="f-ename">Contact name</label><input id="f-ename" name="emergencyName" required></div>
+      <div><label for="f-ephone">Contact phone</label><input id="f-ephone" name="emergencyPhone" required inputmode="tel"></div>
     </div>
     <label for="f-promo">Promo code (optional)</label>
     <input id="f-promo" name="promo" placeholder="e.g. FREEMONTH" style="text-transform:uppercase">
@@ -241,7 +282,7 @@ label{font-size:14px;color:var(--mut)}
       <div>Name: <span id="pay-name"></span></div>
       <div>Reference (required): <span class="mono" id="pay-ref"></span></div>
     </div>
-    <p class="muted">Write down your member code. After you pay, enter the MoMo transaction ID below.</p>
+    <p class="muted">Write down your member code. After you pay, enter the MoMo transaction ID below. Your membership is confirmed once the payment reaches us.</p>
     <form id="txn-form">
       <label for="f-txn">MoMo transaction ID</label>
       <input id="f-txn" name="txn" required>
@@ -294,7 +335,7 @@ label{font-size:14px;color:var(--mut)}
 
   <div class="card" style="max-width:480px;margin-top:14px;border-top:6px solid var(--teal)">
     <h3>Renew your membership</h3>
-    <p class="muted">Monthly fees: Campus GHS 60, Community GHS 100, Core GHS 120, Family GHS 180. Pay by MoMo to 059 510 8915 (Syrene May), using your member ID as the reference. Then enter your member ID and the MoMo transaction ID below. We will confirm your payment.</p>
+    <p class="muted">Monthly fees: Campus GHS 60, Community GHS 100, Family GHS 180. Pay by MoMo to 059 510 8915 (Syrene May), using your member ID as the reference. Then enter your member ID and the MoMo transaction ID below. We will confirm your payment.</p>
     <label for="renew-code">Your member ID</label>
     <input id="renew-code" placeholder="FIE-XXXXXX" style="text-transform:uppercase">
     <label for="renew-txn">MoMo transaction ID</label>
@@ -315,7 +356,7 @@ label{font-size:14px;color:var(--mut)}
     <p style="margin:0">We move together: outdoors and at our venues in Cape Coast. Fitness works better when it is shared, so every session is built to bring people together.</p>
   </div>
   <div class="grid" style="margin-top:14px">
-    <div class="card" style="border-top:5px solid var(--coral)"><h3>Move together</h3><p>Weekly classes from Monday to Saturday, plus a monthly sunrise walk and our signature events.</p></div>
+    <div class="card" style="border-top:5px solid var(--coral)"><h3>Move together</h3><p>Weekly classes on Tuesday, Wednesday, Thursday and Saturday, plus a monthly sunrise walk and our signature events.</p></div>
     <div class="card" style="border-top:5px solid var(--leaf)"><h3>Eat well</h3><p>Members get a simple weekly meal plan built around protein, vegetables and local favourites.</p></div>
     <div class="card" style="border-top:5px solid var(--plum)"><h3>Stay connected</h3><p>Our WhatsApp tribe shares the schedule, routes and event details as they are confirmed.</p></div>
   </div>
@@ -474,6 +515,7 @@ function toggleTierFields(){
   const t = $("tier-select").value;
   $("student-field").hidden = t !== "student";
   $("family-field").hidden = t !== "family";
+  $("join-form").agreeGuardian.required = t === "family";
 }
 $("tier-select").addEventListener("change", toggleTierFields);
 toggleTierFields();
@@ -499,6 +541,7 @@ $("join-form").addEventListener("submit", async e => {
       if(error) throw error;
       const row = Array.isArray(data) ? data[0] : data;
       await recordConsent(row.member_code, f);
+      await recordDetails(row.member_code, f);
       try { localStorage.setItem("ofefit_code", row.member_code); } catch(_) {}
       $("payment").hidden = true;
       msg("join-msg", "Your free access has started. Your member ID is " + row.member_code + ". Go to My card, enter this ID and press Show card to see your QR code. Your free access ends on " + new Date(row.free_until).toLocaleDateString() + ".", true);
@@ -515,11 +558,17 @@ $("join-form").addEventListener("submit", async e => {
     if(error) throw error;
     const row = Array.isArray(data) ? data[0] : data;
     await recordConsent(row.member_code, f);
+    await recordDetails(row.member_code, f);
     pending = { code: row.member_code, tier, name: f.name.value.trim() };
     try { localStorage.setItem("ofefit_code", pending.code); } catch(_) {}
     showPayment();
   }catch(err){ msg("join-msg", friendly(err), false); }
   finally{ btn.disabled = false; }
+});
+
+document.getElementById("see-classes").addEventListener("click", () => {
+  document.getElementById("schedule").scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById("schedule").focus({ preventScroll: true });
 });
 
 // Button text follows the promo field
@@ -532,6 +581,16 @@ $("join-form").addEventListener("submit", async e => {
 
 async function recordConsent(code, f){
   const { error } = await sb.rpc("record_consent", { p_code: code, p_marketing: f.agreeMarketing.checked });
+  if(error) throw error;
+}
+
+async function recordDetails(code, f){
+  const { error } = await sb.rpc("record_details", {
+    p_code: code,
+    p_ename: f.emergencyName.value.trim(),
+    p_ephone: f.emergencyPhone.value.trim(),
+    p_guardian: f.agreeGuardian.checked
+  });
   if(error) throw error;
 }
 
