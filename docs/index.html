@@ -124,6 +124,9 @@ label{font-size:14px;color:var(--mut)}
 .legal ul{padding-left:20px}
 .legal li{margin:4px 0}
 .draft{background:#fff8e1;border:2px dashed var(--sun);border-radius:12px;padding:12px 14px;font-size:14px}
+.tier{position:relative}
+.tier.popular{border:3px solid var(--plum);box-shadow:0 8px 24px rgba(123,79,214,.2)}
+.popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--plum);color:#fff;font-weight:800;font-size:13px;letter-spacing:.5px;text-transform:uppercase;padding:6px 14px;border-radius:99px;white-space:nowrap;z-index:1}
 </style>
 </head>
 <body>
@@ -331,7 +334,6 @@ const $ = id => document.getElementById(id);
 const TIERS = [
   {id:"student", name:"Campus", price:60, days:30, icon:"🎓", cls:"t-student", thumb:"06_student_membership.png", desc:"Student discount for UCC students with a valid student ID. Sessions at Bakado Gardens and The Children's Station, plus the monthly walk."},
   {id:"weekend", name:"Community", price:100, days:30, icon:"🌤️", cls:"t-weekend", thumb:"07_community_membership.png", desc:"Sessions at Bakado Gardens and The Children's Station, plus the monthly walk and signature events."},
-  {id:"core", name:"Core", price:120, days:30, icon:"⭐", cls:"t-core", thumb:"09_core_member.png", desc:"Everything in Community, plus two guest passes a month."},
   {id:"family", name:"Family", price:180, days:30, icon:"👨‍👩‍👧", cls:"t-family", thumb:"11_family_membership.png", desc:"2 adults and up to 2 children under 16. All sessions."}
 ];
 const tierById = id => TIERS.find(t => t.id === id);
@@ -454,7 +456,8 @@ document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", 
 
 // ---- Tier cards ----
 $("tier-cards").innerHTML = TIERS.map(t => `
-  <div class="card tier ${t.cls}">
+  <div class="card tier ${t.cls}${t.id === "weekend" ? " popular" : ""}">
+    ${t.id === "weekend" ? '<span class="popular-badge">Most popular</span>' : ""}
     <img class="thumb" src="img/${t.thumb}" alt="${esc(t.name)}">
     <h3>${esc(t.name)}</h3>
     <div class="price">${fmt(t.price)} <small>${t.days===365?"/year":"/month"}</small></div>
