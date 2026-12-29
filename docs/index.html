@@ -132,8 +132,10 @@ label{font-size:14px;color:var(--mut)}
 .hero-text{padding:18px}
 .hero h1{margin:0 0 8px;font-size:clamp(24px,5vw,34px);line-height:1.15}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
-.coach{border-left:6px solid var(--plum)}
+.coach{border-left:6px solid var(--plum);display:flex;gap:16px;align-items:center}
 .coach h3{margin:0}
+.coach-photo{width:140px;height:140px;object-fit:cover;border-radius:12px;flex:0 0 140px}
+@media (max-width:600px){.coach{flex-direction:column;align-items:flex-start}.coach-photo{width:100%;height:auto;aspect-ratio:1/1;flex:none}}
 .coach-tag{font-size:20px;font-weight:800;color:var(--coral-ink);margin:4px 0}
 .grid.sched{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
 .grid.sched > .card{flex:0 1 270px;max-width:100%}
@@ -176,9 +178,12 @@ label{font-size:14px;color:var(--mut)}
   </div>
 
   <div class="card coach">
-    <h3>Coach Syrene</h3>
-    <p class="coach-tag">15+ years of group fitness training</p>
-    <p class="muted">Your coach at OfeFit. Questions before you join? Call or WhatsApp <a href="tel:+233595108915">059 510 8915</a>.</p>
+    <img class="coach-photo" src="img/coach_syrene.jpg" alt="Coach Syrene" onerror="this.remove()">
+    <div>
+      <h3>Coach Syrene</h3>
+      <p class="coach-tag">15+ years of group fitness training</p>
+      <p class="muted">Your coach at OfeFit. Questions before you join? Call or WhatsApp <a href="tel:+233595108915">059 510 8915</a>.</p>
+    </div>
   </div>
 
   <!-- Member quotes: add cards here once received, then remove the hidden attribute -->
