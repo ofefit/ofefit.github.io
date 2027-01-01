@@ -171,7 +171,7 @@ label{font-size:14px;color:var(--mut)}
     <img class="hero-img" src="img/hero.jpg" alt="OfeFit members training in Cape Coast" onerror="this.remove()">
     <div class="hero-text">
       <h1>Move with Cape Coast every week. Join free this January.</h1>
-      <p>Community fitness classes at Bakado Gardens and The Children's Station. Memberships from GHS 60 a month. Enter <strong>JANFREE</strong> when you join, and fees start on 1 February.</p>
+      <p>Community fitness classes at Bakado Gardens and The Children's Station. Memberships from GHS 100 a month. Enter <strong>JANFREE</strong> when you join, and fees start on 1 February.</p>
       <p class="hero-actions">
         <button class="btn" data-go="join">Join free this January</button>
         <button class="btn sec" id="see-classes">See this week's classes</button>
@@ -261,7 +261,7 @@ label{font-size:14px;color:var(--mut)}
     <label for="tier-select">Membership</label>
     <select name="tier" id="tier-select"></select>
     <div id="student-field" hidden>
-      <label for="f-studentid">UCC student ID</label>
+      <label for="f-studentid">Student ID</label>
       <input id="f-studentid" name="studentId">
       <p class="muted">Bring your student ID to your first session. We check it there.</p>
     </div>
@@ -346,7 +346,7 @@ label{font-size:14px;color:var(--mut)}
 
   <div class="card" style="max-width:480px;margin-top:14px;border-top:6px solid var(--teal)">
     <h3>Renew your membership</h3>
-    <p class="muted">Monthly fees: Campus GHS 60, Community GHS 100, Family GHS 180. Pay by MoMo to 059 510 8915 (Syrene May), using your member ID as the reference. Then enter your member ID and the MoMo transaction ID below. We will confirm your payment.</p>
+    <p class="muted">Monthly fees: Campus GHS 100, Community GHS 130, Family GHS 200. Pay by MoMo to 059 510 8915 (Syrene May), using your member ID as the reference. Then enter your member ID and the MoMo transaction ID below. We will confirm your payment.</p>
     <label for="renew-code">Your member ID</label>
     <input id="renew-code" placeholder="FIE-XXXXXX" style="text-transform:uppercase">
     <label for="renew-txn">MoMo transaction ID</label>
@@ -384,9 +384,9 @@ const CFG = window.OFEFIT_CONFIG;
 const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
 const TIERS = [
-  {id:"student", name:"Campus", price:60, days:30, icon:"🎓", cls:"t-student", thumb:"06_student_membership.png", desc:"Student discount for UCC students with a valid student ID. Sessions at Bakado Gardens and The Children's Station, plus the monthly walk."},
-  {id:"weekend", name:"Community", price:100, days:30, icon:"🌤️", cls:"t-weekend", thumb:"07_community_membership.png", desc:"Sessions at Bakado Gardens and The Children's Station, plus the monthly walk and signature events."},
-  {id:"family", name:"Family", price:180, days:30, icon:"👨‍👩‍👧", cls:"t-family", thumb:"11_family_membership.png", desc:"2 adults and up to 2 children under 16. All sessions."}
+  {id:"student", name:"Campus", price:100, days:30, icon:"🎓", cls:"t-student", thumb:"06_student_membership.png", desc:"Student discount for University students with a valid student ID. Sessions at Bakado Gardens and The Children's Station, plus the monthly walk."},
+  {id:"weekend", name:"Community", price:130, days:30, icon:"🌤️", cls:"t-weekend", thumb:"07_community_membership.png", desc:"Sessions at Bakado Gardens and The Children's Station, plus the monthly walk and signature events."},
+  {id:"family", name:"Family", price:200, days:30, icon:"👨‍👩‍👧", cls:"t-family", thumb:"11_family_membership.png", desc:"2 adults and up to 2 children under 16. All sessions."}
 ];
 const tierById = id => TIERS.find(t => t.id === id);
 const fmt = n => "GHS " + Number(n || 0).toLocaleString();
@@ -527,6 +527,7 @@ function toggleTierFields(){
   $("student-field").hidden = t !== "student";
   $("family-field").hidden = t !== "family";
   $("join-form").agreeGuardian.required = t === "family";
+  $("join-form").studentId.required = t === "student";
 }
 $("tier-select").addEventListener("change", toggleTierFields);
 toggleTierFields();
