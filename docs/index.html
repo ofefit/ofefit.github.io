@@ -141,6 +141,15 @@ label{font-size:14px;color:var(--mut)}
 .coach-tag{font-size:20px;font-weight:800;color:var(--coral-ink);margin:4px 0}
 .grid.sched{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
 .grid.sched > .card{flex:0 1 270px;max-width:100%}
+.tip-card{border-left:6px solid var(--teal)}
+.tip-kicker{margin:0;font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--coral-ink)}
+.tip-title{margin:4px 0 0;font-size:24px}
+.tip-theme{margin:4px 0 12px;font-size:18px;font-weight:700}
+.tip-list{list-style:none;padding:0;margin:0}
+.tip-list li{padding:10px 0;border-bottom:1px solid #eee}
+.tip-list li:last-child{border-bottom:0}
+.tip-list strong{display:block;color:var(--plum);margin-bottom:2px}
+.tip-note{margin:12px 0 0;font-size:14px}
 </style>
 </head>
 <body>
@@ -211,6 +220,16 @@ label{font-size:14px;color:var(--mut)}
       <div class="card"><img class="thumb" src="img/nkoso_saturdays.jpg" alt="Level Up Saturdays"><h3 class="sname">Level Up Saturdays</h3><p class="muted">Saturday · 7:00am</p><p class="loc">Location: Bakado Gardens</p><p>Aerobics and Stretching</p><p class="mats">BRING YOUR MATS</p></div>
       <div class="card"><img class="thumb" src="img/04_health_walk.png" alt="OfeFit MOVE · WALK · VIBE"><h3 class="sname">OfeFit MOVE · WALK · VIBE</h3><p class="muted">First Saturday of the month</p><p class="loc">Walk Together. Live Healthier.</p><p>Sunrise walk starting @ 6:00a.m. Finish with 60 minutes of Stretching and Light Cardio at Bakado Gardens.</p><p class="muted">Routes &amp; location will be announced One (1) week before the walk.</p><p class="series">A Signature OfeFit Event Series.</p></div>
       <div class="card"><img class="thumb" src="img/big_night.jpg" alt="OfeFit &amp; Vibe Fridays"><h3 class="sname">OfeFit &amp; Vibe Fridays</h3><p class="muted">Every second month · Friday evening</p><p>A fitness link-up where you will Sweat &amp; Socialize! DJ, aerobics, group challenges, give-aways.</p><p class="muted">Join our tribe so you don't miss the details.</p><p class="series">A Signature OfeFit Event Series.</p></div>
+    </div>
+  </div>
+
+  <div class="block" id="health-tip" hidden>
+    <div class="card tip-card">
+      <p class="tip-kicker">Health tip of the month</p>
+      <h3 class="tip-title">Health tip</h3>
+      <p class="tip-theme" id="tip-theme"></p>
+      <ul class="tip-list" id="tip-list"></ul>
+      <p class="muted tip-note">Tips are general. If you have a health condition or an injury, check with your doctor before starting. If anything hurts, stop.</p>
     </div>
   </div>
 
@@ -379,6 +398,7 @@ label{font-size:14px;color:var(--mut)}
 </section>
 </main>
 
+<script src="tips.js"></script>
 <script>
 const CFG = window.OFEFIT_CONFIG;
 const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_PUBLISHABLE_KEY);
